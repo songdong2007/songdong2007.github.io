@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://song-dong.com.tw/sitemap.xml
