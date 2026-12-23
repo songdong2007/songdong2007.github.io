@@ -5,17 +5,17 @@
 
 ```
 index.html                 關於松東（GitHub Pages 進入點，須留在根目錄）
-pages/
-  projects.html            工程實績
-  awards.html              獲獎紀錄
-  benefits.html            員工福利
-  activities.html          員工花絮
-  employees.html           員工專區（最新公告、申訴入口）
-  contact.html             聯絡我們
-  complaints.html          申訴管道
-  safety.html              職安衛政策
-  projects/                工程實績內頁（beigang、changsheng、jishui、nanke、xishu）
-  albums/                  活動相簿
+pages/                     舊網址轉址頁，請至下列目錄編輯正式內容
+projects/index.html        工程實績
+awards/index.html          獲獎紀錄
+benefits/index.html        員工福利
+activities/index.html      教育訓練
+employees/index.html       員工專區（最新公告、申訴入口）
+contact/index.html         聯絡我們
+complaints/index.html      申訴管道
+safety/index.html          職安衛政策
+projects/<案名>/index.html  工程實績內頁
+albums/<相簿>/index.html    教育訓練相簿
 assets/
   css/
     site.css               主要分頁共用樣式（index 與上方六個主選單頁）
@@ -23,7 +23,7 @@ assets/
     contact.css            聯絡頁樣式
     safety.css             職安衛頁樣式
   js/
-    site.js                選單、獎項篩選、燈箱，以及舊版 index.html#錨點導向
+    ui.js                選單、獎項篩選、燈箱，以及舊版 index.html#錨點導向
   images/
     brand/                 標誌
     awards/                獲獎紀錄
@@ -39,8 +39,8 @@ assets/
 
 ## 申訴表單測試
 
-- 頁面：`pages/complaints.html`；目前僅接受模擬資料測試，尚未確認正式收件。
+- 頁面：`complaints/index.html`；目前僅接受模擬資料測試，尚未確認正式收件。
 - 表單透過 FormSubmit 寄送；首次送出後，收件人需點擊驗證信。
-- 更換收件信箱：修改 `pages/complaints.html` 中 form 的 `action`，新信箱需重新驗證。這是靜態網站設定，信箱會出現在公開HTML；驗證後可改用FormSubmit提供的不透明端點識別碼。
+- 更換收件信箱：修改 `complaints/index.html` 中 form 的 `action`，新信箱需重新驗證。這是靜態網站設定，信箱會出現在公開HTML；驗證後可改用FormSubmit提供的不透明端點識別碼。
 - 正式開放前需確認受理人、備援管道、權限與保密安排，調整測試標示和資料使用說明。
 - 本次未代為送出測試或確認郵件投遞。

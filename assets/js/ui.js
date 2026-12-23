@@ -48,7 +48,7 @@
   /* Preserve old homepage deep links. */
   const legacy = { gallery: 'projects', services: 'projects', awards: 'awards', benefits: 'benefits', activities: 'activities', news: 'employees' };
   const target = legacy[window.location.hash.slice(1)];
-  if (target && document.body.dataset.page === 'home') { window.location.replace('./pages/' + target + '.html'); return; }
+  if (typeof target === "string" && document.body.dataset.page === 'home') { window.location.replace('/' + target + '/'); return; }
   /* One accessible full-image viewer for photos, galleries and awards. */
   const modal = document.createElement('div');
   modal.className = 'lightbox-modal'; modal.id = 'lightbox';
