@@ -148,6 +148,7 @@
   }
   /* Status reports validation or navigation only; it never claims delivery. */
   $$('form').forEach(form => {
+    if (form.dataset.kind) return;
     const status = $('.form-status', form);
     if (!status) return;
     form.addEventListener('invalid', () => { status.textContent = '請檢查必填欄位、資料格式與同意事項，再重新送出。'; }, true);

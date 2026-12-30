@@ -113,12 +113,8 @@
             <h2 id="interview-title">應徵資料表</h2>
             <p>留下基本資料與工作經歷，方便我們與你聯繫，進一步了解應徵意願。</p>
           </div>
-          <div class="interview-layout"><form class="interview-form" action="https://formsubmit.co/pm160058890606@gmail.com" method="POST" aria-labelledby="interview-title">
+          <div class="interview-layout"><form class="interview-form" data-kind="contact" method="POST" aria-labelledby="interview-title">
             <p class="interview-note">標示「必填」的欄位請務必填寫，其餘可留白。</p>
-            <input type="hidden" name="_subject" value="【松東營造】應徵資料表">
-            <input type="hidden" name="_cc" value="axlex2001@yahoo.com.tw">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_url" value="https://song-dong.com.tw/contact/">
             <div class="interview-fields">
               <div class="interview-field"><label for="applicant-name">姓名<span class="required-mark">（必填）</span></label><input id="applicant-name" name="姓名" autocomplete="name" required maxlength="100"></div>
               <div class="interview-field"><label for="applicant-phone">聯絡電話<span class="required-mark">（必填）</span></label><input id="applicant-phone" name="聯絡電話" type="tel" autocomplete="tel" required maxlength="50"></div>
@@ -129,11 +125,11 @@
               <div class="interview-field interview-field-wide"><label for="applicant-experience">工作經歷與專長<span class="optional-mark">（選填）</span></label><textarea id="applicant-experience" name="工作經歷與專長" rows="4" maxlength="3000" placeholder="可簡述曾任職務、工程經驗、證照或操作技能；無相關經驗也歡迎填寫。"></textarea></div>
               <div class="interview-field interview-field-wide"><label for="applicant-message">其他補充<span class="optional-mark">（選填）</span></label><textarea id="applicant-message" name="其他補充" rows="3" maxlength="2000" placeholder="例如：可到職時間、希望工作地區，或想先了解的問題。"></textarea></div>
             </div>
-            <label class="interview-consent"><input type="checkbox" name="應徵資料使用同意" value="同意供松東營造招募聯繫及面試安排使用，並經FormSubmit傳送" required><span>我同意上述資料經 FormSubmit 轉寄予松東營造，供招募聯繫與面試安排使用。</span></label>
-            <p class="interview-note">請勿填寫身分證字號、銀行帳號等與初步應徵無關的資料。表單資料由 FormSubmit 處理並保留 30 天；<a href="https://formsubmit.co/documentation" target="_blank" rel="noopener">查看服務說明（新分頁）</a>。</p>
+            <label class="interview-consent"><input type="checkbox" name="應徵資料使用同意" value="已確認" required><span>我同意松東營造透過 Google 服務儲存上述資料並寄給招募人員，供招募聯繫與面試安排使用。</span></label>
+            <p class="interview-note">請勿填寫身分證字號、銀行帳號等與初步應徵無關的資料。</p>
             <p class="interview-local-note" id="interview-local-note" role="status" hidden>本機預覽無法送出表單，請於網站上線後填寫；也可來電 05-7857898 洽詢。</p>
-            <div class="interview-submit"><button class="btn" type="submit">送出面試資料</button><p>送出後將前往驗證／確認頁面；面試時間以後續聯繫為準。</p></div>
-          <p class="form-status" role="status" aria-live="polite"></p></form><aside class="interview-sidebar" aria-labelledby="interview-help-title"><h3 id="interview-help-title">加入松東營造</h3><a class="phone-link" href="tel:057857898">05-7857898</a><p>如欲了解工作內容、職缺條件或應徵流程，歡迎來電洽詢。</p><p>送出後將前往驗證／確認頁面；面試時間以後續聯繫為準。</p><div class="location">
+            <div class="interview-submit"><button class="btn" type="submit" disabled>送出面試資料</button><p>請保留畫面上的收件編號。面試時間以後續聯繫為準。</p></div>
+          <p class="form-status" role="status" aria-live="polite">表單載入中。若無法送出，請洽 05-7857898。</p><input hidden tabindex="-1" autocomplete="off" name="website"></form><aside class="interview-sidebar" aria-labelledby="interview-help-title"><h3 id="interview-help-title">加入松東營造</h3><a class="phone-link" href="tel:057857898">05-7857898</a><p>如欲了解工作內容、職缺條件或應徵流程，歡迎來電洽詢。</p><p>請保留畫面上的收件編號。面試時間以後續聯繫為準。</p><div class="location">
           <h2>前往松東營造</h2>
           <p>
             地址：雲林縣水林鄉土厝村大庄44-36號。
@@ -204,6 +200,7 @@
       document.querySelector('.interview-form button[type="submit"]').disabled = true;
     }
   </script>
-<script src="../assets/js/ui.js?v=20261103-menu-fix"></script>
+<script src="../assets/js/ui.js?v=20261230-forms"></script>
+<script src="../assets/js/forms.js"></script>
 </body>
 </html>

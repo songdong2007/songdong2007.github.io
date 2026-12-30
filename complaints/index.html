@@ -20,15 +20,10 @@
       </a></div>
     <section class="hero" aria-labelledby="page-title"><div class="container"><h1 id="page-title">申訴與意見反映專區</h1><p>供公司員工、工班人員及協力廠商反映工作相關問題與意見。</p></div></section>
     <div class="container complaint-content">
-      <aside id="local-file-warning" class="test-notice" role="alert" hidden><strong>請使用線上網頁申訴表單</strong><p>目前開啟的是電腦中的HTML檔案，無法透過FormSubmit送出。請前往<a href="https://song-dong.com.tw/complaints/" style="text-decoration: underline;">線上申訴頁面</a>填寫表單。</p></aside>
-      <div class="complaint-layout"><form class="complaint-form" action="https://formsubmit.co/pm160058890606@gmail.com" method="POST" enctype="multipart/form-data" aria-labelledby="form-title">
-          <!-- 更換收件信箱時，修改上方 action；新信箱需重新驗證。 -->
+      <aside id="local-file-warning" class="test-notice" role="alert" hidden><strong>請使用線上網頁申訴表單</strong><p>目前開啟的是電腦中的HTML檔案，無法送出。請前往<a href="https://song-dong.com.tw/complaints/" style="text-decoration: underline;">線上申訴頁面</a>填寫表單。</p></aside>
+      <div class="complaint-layout"><form class="complaint-form" data-kind="complaints" method="POST" enctype="multipart/form-data" aria-labelledby="form-title">
           <h2 id="form-title">填寫申訴表單</h2>
           <p class="form-note">標示「必填」的欄位請務必填寫，其餘可留白。</p>
-          <input type="hidden" name="_subject" value="松東營造申訴與意見反映表單">
-          <input type="hidden" name="_cc" value="axlex2001@yahoo.com.tw">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_url" value="https://song-dong.com.tw/complaints/">
           <div class="form-grid">
             <div class="field"><label for="reporter-role">身分<span class="required-mark">（必填）</span></label><select id="reporter-role" name="身分" required><option value="">請選擇身分</option><option value="公司員工">公司員工</option><option>工班人員</option><option>協力廠商</option><option>其他</option></select></div>
             <div class="field"><label for="report-category">反映類別<span class="required-mark">（必填）</span></label><select id="report-category" name="反映類別" required><option value="">請選擇類別</option><option value="職場不當對待">職場不當對待</option><option>性騷擾</option><option>勞動權益</option><option>工地安全</option><option>其他意見</option></select></div>
@@ -40,16 +35,16 @@
             <div class="field"><label for="reporter-email">電子信箱<span class="optional-mark">（選填）</span></label><input type="email" id="reporter-email" name="email" autocomplete="email" maxlength="254"><small>若希望透過電子郵件回覆，請填寫可收信的信箱。</small></div>
             <div class="field field-wide"><label for="report-attachment">附件<span class="optional-mark">（選填）</span></label><input type="file" id="report-attachment" name="attachment" accept="image/jpeg,image/png,application/pdf" aria-describedby="attachment-hint"><small id="attachment-hint">可附一個JPG、PNG或PDF檔案，最大10 MB，請勿上傳與案件無關的個人資料。</small></div>
           </div>
-          <label class="consent"><input type="checkbox" name="資料傳送確認" value="已確認" required><span>我同意透過FormSubmit傳送表單及附件至公司指定的收件信箱。</span></label>
-          <p class="privacy-note">請先閱讀上述資料傳送說明。<a href="https://formsubmit.co/documentation">查看FormSubmit服務說明</a>。</p>
-          <button class="submit-button" type="submit">送出申訴與意見</button>
-        <p class="form-status" role="status" aria-live="polite"></p></form><section class="complaint-intro" aria-labelledby="instructions-title">
+          <label class="consent"><input type="checkbox" name="資料傳送確認" value="已確認" required><span>我同意公司透過 Google 服務儲存表單及附件，並寄給指定承辦人員。</span></label>
+          <p class="privacy-note">請先閱讀本頁的資料傳送說明。</p>
+          <button class="submit-button" type="submit" disabled>送出申訴與意見</button>
+        <p class="form-status" role="status" aria-live="polite">表單載入中。若無法送出，請洽 05-7857898。</p><input hidden tabindex="-1" autocomplete="off" name="website"></form><section class="complaint-intro" aria-labelledby="instructions-title">
           <h2 id="instructions-title">填寫說明</h2>
           <p>可以反映職場不當對待、性騷擾、勞動權益、工地安全或其他工作相關問題。請盡量說明事件時間、地點及經過，方便了解情況。</p>
           <dl>
             <dt>可以匿名填寫</dt><dd>姓名及聯絡方式皆為選填。若未提供聯絡方式，收件人將無法回覆或向你確認細節。</dd>
-            <dt>收件流程</dt><dd>送出後會前往FormSubmit驗證或確認頁面。送出表單不等同案件已受理。</dd>
-            <dt>目前的資料傳送方式</dt><dd>表單與附件經FormSubmit服務轉寄至公司指定的收件信箱。該服務說明表單資料會保留30天；上傳附件不提供其封存API查詢。</dd>
+            <dt>收件流程</dt><dd>系統儲存後會顯示收件編號，請自行留存。送出表單不等同案件已受理。</dd>
+            <dt>目前的資料傳送方式</dt><dd>公司使用 Google 試算表保存資料，附件存入 Google 雲端硬碟。系統會將內容與附件寄給兩位承辦人員。</dd>
           </dl>
           <p><a href="/safety/">查閱職安宣導與安全指引</a></p>
         </section></div>
@@ -124,6 +119,7 @@
       });
     })();
   </script>
-<script src="../assets/js/ui.js?v=20261103-menu-fix"></script>
+<script src="../assets/js/ui.js?v=20261230-forms"></script>
+<script src="../assets/js/forms.js"></script>
 </body>
 </html>
