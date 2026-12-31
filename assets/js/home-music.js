@@ -11,6 +11,7 @@
   }
 
   function stopListening() {
+    document.removeEventListener('scroll', retry);
     document.removeEventListener('click', retry);
     document.removeEventListener('pointerdown', retry);
     document.removeEventListener('touchend', retry);
@@ -23,11 +24,13 @@
     play();
   }
 
-  async function play() {
+  async function play(tryScroll = false) {
     try {
       await music.play();
     } catch (error) {
       if (error.name === 'NotAllowedError') {
+        // Scroll may not grant user activation. Retry once, then wait for a tap or key.
+        if (tryScroll) document.addEventListener('scroll', retry, { passive: true, once: true });
         document.addEventListener('click', retry);
         document.addEventListener('pointerdown', retry);
         document.addEventListener('touchend', retry);
@@ -51,7 +54,7 @@
     else music.pause();
   });
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) play();
+    if (event.persisted) play(true);
   });
-  play();
+  play(true);
 })();
