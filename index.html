@@ -66,7 +66,47 @@
   <link rel="stylesheet" href="./assets/css/base.css?v=20261112-readable-type">
 <link rel="stylesheet" href="./assets/css/site-theme.css?v=20261112-org-mobile-fit">
   <style>
+    .home-cover {
+      min-height: calc(100vh - 89px);
+      min-height: calc(100svh - 89px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      border-bottom: 1px solid var(--line);
+    }
     .hero-photo { position: relative; }
+    .home-cover .hero-intro-grid { align-items: center; padding-block: 24px; }
+    .home-cover .hero-contact { padding: 16px 22px; }
+    .home-cover .hero-contact h2, .home-cover .hero-contact-phone { margin: 0; }
+    .home-cover .hero-contact-link { display: flex; margin-top: 0; }
+    .company-details { padding-block: 32px; }
+    .company-details dl > div { display: flex; gap: 16px; }
+    .company-details dt { color: var(--green); flex-shrink: 0; }
+    #company-intro[hidden], .site-footer[hidden] { display: none; }
+    .explore-link { margin-top: 16px; }
+    .explore-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 22px;
+      background: var(--navy);
+      color: var(--surface);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .explore-link:hover { background: var(--green); color: var(--surface); }
+    @media (max-width: 900px) {
+      .home-cover { min-height: calc(100svh - 77px); }
+    }
+    @media (max-width: 800px) {
+      .home-cover .hero-intro-grid { gap: 16px; padding-block: 16px; }
+      .home-cover .hero-photo { height: clamp(180px, 30svh, 260px); }
+      .home-cover .hero-contact { grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 10px 16px; }
+      .home-cover .hero-contact h2, .home-cover .hero-contact-phone { font-size: 20px; }
+      .home-cover .hero-contact-link { width: 100%; }
+    }
     #music-toggle {
       position: absolute;
       right: 5px;
@@ -107,7 +147,8 @@
     <!-- ========================================================================
          主視覺 (Hero)
          ======================================================================== -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero" aria-label="松東營造">
+      <div class="home-cover">
       <div class="hero-photo">
       <img
         class="hero-bg"
@@ -124,29 +165,37 @@
         </svg>
       </button>
       </div>
-      <div class="hero-overlay"></div>
-
-      <div class="container">
-        <div class="hero-content hero-intro-grid">
+        <div class="container hero-content hero-intro-grid">
           <div class="hero-intro-copy">
-          <div class="hero-tag">SONG DONG CONSTRUCTION · EST. 1994</div>
-          <h1 class="hero-title" id="hero-heading">
-            以專業築基，以品質立信。
-            <span class="highlight-line">松姿勁拔・攜日曜東</span>
-          </h1>
-          <p class="hero-desc">
+            <p class="hero-desc">
             深耕台灣公共基礎建設與民生工程。松東營造以嚴謹的工序把關、厚實的施工管理，將每一項道路、橋梁與土地開發，構築為值得社會信賴的堅實基石。
           </p>
-        </div>
+            <a class="explore-link" aria-controls="company-intro" href="#company-intro">
+            探索松東
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 3v17m-7-7 7 7 7-7"/>
+            </svg>
+          </a>
+          </div>
           <aside class="hero-contact" aria-labelledby="hero-contact-heading">
             <h2 id="hero-contact-heading">人才招募</h2>
             <a class="hero-contact-phone" href="tel:057857898">05-7857898</a>
-            <dl><div><dt>公司名稱</dt><dd>松東營造股份有限公司</dd></div><div><dt>統一編號</dt><dd>94804902</dd></div><div><dt>公司地址</dt><dd>雲林縣水林鄉土厝村大庄44-36號</dd></div></dl>
             <a class="hero-contact-link" href="/contact/#interview-title">填寫應徵資料表 <span aria-hidden="true">→</span></a>
           </aside>
         </div>
       </div>
     </section>
+
+    <div id="company-intro" tabindex="-1">
+      <div class="container hero-intro-grid company-details">
+        <div>
+          <div class="hero-tag">SONG DONG CONSTRUCTION · EST. 1994</div>
+          <h1 class="hero-title">以專業築基，以品質立信。
+            <span class="highlight-line">松姿勁拔・攜日曜東</span>
+          </h1>
+        </div>
+        <dl><div><dt>公司名稱</dt><dd>松東營造股份有限公司</dd></div><div><dt>統一編號</dt><dd>94804902</dd></div><div><dt>公司地址</dt><dd>雲林縣水林鄉土厝村大庄44-36號</dd></div></dl>
+      </div>
 
     <!-- 規格與企業要項 Bar -->
     <aside class="hero-bar" aria-label="公司核心指標">
@@ -245,6 +294,7 @@
               </g>
             </svg>
           </div></div></section>
+    </div>
   </main>
 
   <!-- ========================================================================
@@ -301,6 +351,32 @@
   <!-- ========================================================================
        原生輕量 JavaScript 互動邏輯
        ======================================================================== -->
+  <script>
+    (() => {
+      const explore = document.querySelector('.explore-link');
+      const intro = document.getElementById('company-intro');
+      const footer = document.querySelector('.site-footer');
+      function setExpanded(open) {
+        intro.hidden = footer.hidden = !open;
+        explore.setAttribute('aria-expanded', String(open));
+      }
+      function hasSectionLink() {
+        return !['', '#top', '#main-content'].includes(location.hash);
+      }
+      setExpanded(hasSectionLink());
+      if (hasSectionLink()) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && intro.contains(target)) target.scrollIntoView({ behavior: 'instant' });
+      }
+      explore.addEventListener('click', () => setExpanded(true));
+      window.addEventListener('hashchange', () => {
+        if (intro.hidden && hasSectionLink()) {
+          setExpanded(true);
+          document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        }
+      });
+    })();
+  </script>
   <script src="./assets/js/ui.js?v=20261103-menu-fix"></script>
   <script src="./assets/js/home-music.js?v=scroll"></script>
 </body>
