@@ -4,6 +4,12 @@
   music.volume = 0.3;
   toggle.hidden = false;
 
+  function updateControl(label, playing = false) {
+    toggle.classList.toggle('playing', playing);
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
   function stopListening() {
     document.removeEventListener('click', retry);
     document.removeEventListener('pointerdown', retry);
@@ -27,17 +33,17 @@
         document.addEventListener('touchend', retry);
         document.addEventListener('keydown', retry);
       } else if (error.name !== 'AbortError') {
-        toggle.textContent = '重試播放音樂';
+        updateControl('重試播放音樂');
       }
     }
   }
 
   music.addEventListener('playing', () => {
     stopListening();
-    toggle.textContent = '暫停音樂';
+    updateControl('暫停音樂', true);
   });
   music.addEventListener('pause', () => {
-    toggle.textContent = '播放音樂';
+    updateControl('播放音樂');
   });
   toggle.addEventListener('click', () => {
     stopListening();
