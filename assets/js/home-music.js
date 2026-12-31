@@ -1,0 +1,44 @@
+(() => {
+  const music = document.getElementById('home-music');
+  const toggle = document.getElementById('music-toggle');
+  music.volume = 0.3;
+  toggle.hidden = false;
+
+  function stopListening() {
+    document.removeEventListener('click', retry);
+    document.removeEventListener('keydown', retry);
+  }
+
+  function retry(event) {
+    if (toggle.contains(event.target) || event.repeat || event.isComposing) return;
+    if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+    play();
+  }
+
+  async function play() {
+    try {
+      await music.play();
+    } catch (error) {
+      if (error.name === 'NotAllowedError') {
+        document.addEventListener('click', retry);
+        document.addEventListener('keydown', retry);
+      } else if (error.name !== 'AbortError') {
+        toggle.textContent = '重試播放音樂';
+      }
+    }
+  }
+
+  music.addEventListener('playing', () => {
+    stopListening();
+    toggle.textContent = '暫停音樂';
+  });
+  music.addEventListener('pause', () => {
+    toggle.textContent = '播放音樂';
+  });
+  toggle.addEventListener('click', () => {
+    stopListening();
+    if (music.paused) play();
+    else music.pause();
+  });
+  play();
+})();
