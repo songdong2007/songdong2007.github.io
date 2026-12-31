@@ -6,12 +6,14 @@
 
   function stopListening() {
     document.removeEventListener('click', retry);
+    document.removeEventListener('pointerdown', retry);
+    document.removeEventListener('touchend', retry);
     document.removeEventListener('keydown', retry);
   }
 
   function retry(event) {
     if (toggle.contains(event.target) || event.repeat || event.isComposing) return;
-    if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+    if (event.type === 'keydown' && (event.ctrlKey || event.metaKey || event.altKey || event.key === 'Escape')) return;
     play();
   }
 
@@ -21,6 +23,8 @@
     } catch (error) {
       if (error.name === 'NotAllowedError') {
         document.addEventListener('click', retry);
+        document.addEventListener('pointerdown', retry);
+        document.addEventListener('touchend', retry);
         document.addEventListener('keydown', retry);
       } else if (error.name !== 'AbortError') {
         toggle.textContent = '重試播放音樂';
@@ -39,6 +43,9 @@
     stopListening();
     if (music.paused) play();
     else music.pause();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) play();
   });
   play();
 })();
